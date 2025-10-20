@@ -28,6 +28,8 @@ class Payment extends Element {
 	public $originatorsReferenceInformation;
 	/** @var string|null - Payment note. */
 	public $note;
+        /** @var string|null - Beneficiary (recipient) name. */
+        public $beneficiaryName;
 	/** @var BankAccount[] - List of bank accounts. */
 	public $bankAccounts = [];
 	/** @var StandingOrderExt|null - Standing order extension. Extends basic payment information with information required for standing order setup. */
@@ -164,6 +166,17 @@ class Payment extends Element {
 		$this->note = $note;
 		return $this;
 	}
+        
+        /** 
+        * Set beneficiary (recipient) name.
+        *
+        * @param string|null $name
+        * @return static
+        */
+        public function setBeneficiaryName($name) {
+            $this->beneficiaryName = $name;
+            return $this;
+        }
 
 
 	/**

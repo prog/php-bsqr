@@ -120,8 +120,8 @@ class ClientDataEncoder {
 			$this->encodeValue($payment->constantSymbol),
 			$this->encodeValue($payment->specificSymbol),
 			$this->encodeValue($payment->originatorsReferenceInformation),
-			$this->encodeValue($payment->note),
-			$this->encodeValue(count($payment->bankAccounts)),
+			$this->encodeValue($payment->note),                        
+			$this->encodeValue(count($payment->bankAccounts)),                        
 		];
 		foreach ($payment->bankAccounts as $bankAccount) {
 			$values[] = $this->encodeBankAccount($bankAccount);
@@ -133,6 +133,9 @@ class ClientDataEncoder {
 		$values[] = $this->encodeValue($payment->directDebitExt ? 1 : 0);
 		if ($payment->directDebitExt) {
 			$values[] = $this->encodeDirectDebitExt($payment->directDebitExt);
+		}
+                if ($payment->beneficiaryName) {
+			$values[] = $this->encodeValue($payment->beneficiaryName);
 		}
 		return implode($this->separator, $values);
 	}
