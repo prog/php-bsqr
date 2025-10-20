@@ -223,6 +223,10 @@ class ClientDataParser {
 		if ($this->parseBool($input, $pos)) {
 			$payment->directDebitExt = $this->parseDirectDebitExt($input, $pos);
 		}
+                if ($this->parseBool($input, $pos)) {
+			$payment->beneficiaryName = $this->parseValue($input, $pos);
+		}
+                
 		return $payment;
 	}
 
